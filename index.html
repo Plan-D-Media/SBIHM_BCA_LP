@@ -284,7 +284,7 @@
                 <p class="hero-form__subtitle">Fill in your details. Our counsellor will call you within 5 minutes.</p>
               </div>
 
-              <form class="hero-form__body" id="hero-enquiry-form" novalidate>
+              <form class="hero-form__body" action="email-smtp.php" method="POST">
                 <!-- Full Name -->
                 <div class="hero-form__group" id="field-fullname">
                   <label for="hf-fullname" class="hero-form__label">Full Name <span
@@ -295,8 +295,7 @@
                       <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
                       <circle cx="12" cy="7" r="4" />
                     </svg>
-                    <input type="text" id="hf-fullname" name="fullname" class="hero-form__input"
-                      placeholder="e.g. Arjun Sharma" required autocomplete="name">
+                    <input type="text" id="hf-fullname" name="name" class="hero-form__input" placeholder="e.g. Arjun Sharma" required autocomplete="name">
                   </div>
                   <span class="hero-form__error" id="err-fullname" role="alert" aria-live="polite"></span>
                 </div>
@@ -311,8 +310,7 @@
                       <rect x="2" y="4" width="20" height="16" rx="2" />
                       <path d="M22 7l-10 7L2 7" />
                     </svg>
-                    <input type="email" id="hf-email" name="email" class="hero-form__input"
-                      placeholder="e.g. arjun@email.com" required autocomplete="email">
+                    <input type="email" id="hf-email" name="email" class="hero-form__input" placeholder="e.g. arjun@email.com" required autocomplete="email">
                   </div>
                   <span class="hero-form__error" id="err-email" role="alert" aria-live="polite"></span>
                 </div>
@@ -330,8 +328,7 @@
                       </svg>
                       +91
                     </span>
-                    <input type="tel" id="hf-phone" name="phone" class="hero-form__input hero-form__input--phone"
-                      placeholder="98300 12536" required autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10"
+                    <input type="tel" id="hf-phone" name="phone" class="hero-form__input hero-form__input--phone" placeholder="98300 12536" required autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10"
                       inputmode="numeric">
                   </div>
                   <span class="hero-form__error" id="err-phone" role="alert" aria-live="polite"></span>
@@ -364,7 +361,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="hero-form__submit" id="hf-submit-btn">
+                <button type="submit" name="submit" class="hero-form__submit" id="hf-submit-btn">
                   <span class="hero-form__submit-text">Apply Now</span>
                   <svg class="hero-form__submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.5" width="20" height="20" aria-hidden="true">
@@ -1462,7 +1459,7 @@
 
         <div class="apply-right">
           <div class="apply-form-wrap" id="apply-form-wrap">
-            <form class="apply-form" id="apply-form" novalidate aria-label="BCA admission enquiry form">
+            <form class="apply-form" action="email.php" method="POST">
 
               <!-- Honeypot — hidden from humans, catches bots -->
               <div class="apply-form__honeypot" aria-hidden="true">
@@ -1475,32 +1472,28 @@
               <div class="form-field">
                 <label class="form-label" for="field-name">Full Name <span class="form-label__req"
                     aria-hidden="true">*</span></label>
-                <input class="form-input" type="text" id="field-name" name="name" required autocomplete="name"
-                  placeholder="Your full name" aria-describedby="error-name">
+                <input class="form-input" type="text" id="field-name" name="name" required autocomplete="name" placeholder="Your full name" aria-describedby="error-name">
                 <span class="form-error" id="error-name" role="alert" aria-live="polite"></span>
               </div>
 
               <div class="form-field">
                 <label class="form-label" for="field-phone">Phone Number <small>(WhatsApp preferred)</small> <span
                     class="form-label__req" aria-hidden="true">*</span></label>
-                <input class="form-input" type="tel" id="field-phone" name="phone" required autocomplete="tel"
-                  placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" aria-describedby="error-phone">
+                <input class="form-input" type="tel" id="field-phone" name="phone" required autocomplete="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" aria-describedby="error-phone">
                 <span class="form-error" id="error-phone" role="alert" aria-live="polite"></span>
               </div>
 
               <div class="form-field">
                 <label class="form-label" for="field-email">Email Address <span class="form-label__req"
                     aria-hidden="true">*</span></label>
-                <input class="form-input" type="email" id="field-email" name="email" required autocomplete="email"
-                  placeholder="you@example.com" aria-describedby="error-email">
+                <input class="form-input" type="email" id="field-email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="error-email">
                 <span class="form-error" id="error-email" role="alert" aria-live="polite"></span>
               </div>
 
               <div class="form-field">
                 <label class="form-label" for="field-city">City <span class="form-label__req"
                     aria-hidden="true">*</span></label>
-                <input class="form-input" type="text" id="field-city" name="city" required autocomplete="address-level2"
-                  placeholder="Your city" aria-describedby="error-city">
+                <input class="form-input" type="text" id="field-city" name="city" required autocomplete="address-level2" placeholder="Your city" aria-describedby="error-city">
                 <span class="form-error" id="error-city" role="alert" aria-live="polite"></span>
               </div>
 
